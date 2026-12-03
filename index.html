@@ -4,17 +4,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toán 10 | Véc tơ và tọa độ véc tơ</title>
+<meta name="description" content="Bài thuyết trình Toán 10: Véc tơ và tọa độ véc tơ">
+<title>Toán 10 - Véc tơ và tọa độ véc tơ</title>
+
+<!-- MathJax: hiển thị công thức toán học -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  chtml: {
+    scale: 1.15
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
 <style>
 :root {
-  --bg: #f4f3ee;
+  --bg: #f3f2ed;
   --paper: #fffefa;
-  --ink: #292d2b;
-  --muted: #747b74;
+  --ink: #292e2a;
+  --muted: #747c73;
   --green: #647b68;
-  --green-light: #e5ebe3;
-  --sand: #e9dfcd;
+  --green-light: #e7ede5;
+  --sand: #eee4d3;
   --line: #deded5;
 }
 
@@ -38,16 +56,16 @@ header {
   height: 66px;
   padding: 0 5%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
   background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: bold;
-  letter-spacing: .5px;
+  letter-spacing: 1px;
 }
 
 .logo span {
@@ -55,8 +73,9 @@ header {
 }
 
 .header-note {
+  font-size: 16px;
   color: var(--muted);
-  font-size: 15px;
+  letter-spacing: 1px;
 }
 
 .progress {
@@ -65,15 +84,15 @@ header {
 }
 
 .progress-bar {
-  height: 100%;
   width: 0%;
+  height: 100%;
   background: var(--green);
-  transition: width .3s;
+  transition: width .3s ease;
 }
 
 main {
   min-height: calc(100vh - 150px);
-  padding: 35px 5% 25px;
+  padding: 30px 5%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -81,49 +100,55 @@ main {
 
 .slide {
   display: none;
-  width: min(100%, 1050px);
-  min-height: 590px;
+  width: min(100%, 1080px);
+  min-height: 600px;
   padding: clamp(25px, 5vw, 65px);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 12px 35px #3333330b;
-  animation: appear .35s ease;
 }
 
 .slide.active {
   display: flex;
   flex-direction: column;
+  animation: appear .35s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
   color: var(--green);
-  text-transform: uppercase;
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: 2px;
+  text-transform: uppercase;
   font-weight: bold;
   margin-bottom: 18px;
 }
 
 h1 {
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: clamp(43px, 6vw, 70px);
   line-height: 1.12;
   margin: 0 0 22px;
 }
 
 h2 {
-  font-size: clamp(32px, 4vw, 45px);
+  font-size: clamp(32px, 4vw, 47px);
   line-height: 1.2;
   margin: 0 0 25px;
 }
 
 h3 {
-  font-size: 27px;
+  font-size: 28px;
   margin: 0 0 12px;
 }
 
@@ -137,7 +162,7 @@ p {
 }
 
 ul, ol {
-  padding-left: 30px;
+  padding-left: 32px;
 }
 
 li {
@@ -145,9 +170,10 @@ li {
 }
 
 .subtitle {
-  font-size: 27px;
+  font-size: 28px;
   color: var(--muted);
-  max-width: 720px;
+  max-width: 750px;
+  line-height: 1.5;
 }
 
 .cover {
@@ -160,7 +186,7 @@ li {
   content: "→";
   position: absolute;
   right: 7%;
-  bottom: 5%;
+  bottom: 2%;
   font-size: 190px;
   color: var(--green-light);
   z-index: 0;
@@ -173,13 +199,13 @@ li {
 
 .cover-tag {
   display: inline-block;
+  width: fit-content;
   background: var(--green-light);
   color: var(--green);
   border-radius: 30px;
-  padding: 9px 18px;
-  font-size: 18px;
+  padding: 10px 19px;
+  font-size: 19px;
   margin-bottom: 30px;
-  width: fit-content;
 }
 
 .grid {
@@ -193,7 +219,7 @@ li {
   background: #f5f5f0;
   border: 1px solid var(--line);
   border-radius: 13px;
-  padding: 22px;
+  padding: 23px;
 }
 
 .card h3 {
@@ -201,26 +227,46 @@ li {
 }
 
 .card p {
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .formula {
   background: var(--green-light);
   border-left: 5px solid var(--green);
-  border-radius: 8px;
-  padding: 20px 25px;
-  margin: 18px 0;
-  font-size: clamp(25px, 3vw, 34px);
+  border-radius: 9px;
+  padding: 18px 22px;
+  margin: 17px 0;
+  font-size: 30px;
+  line-height: 1.8;
   text-align: center;
-  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.formula mjx-container {
+  margin: 5px 0 !important;
+}
+
+mjx-container {
+  max-width: 100%;
 }
 
 .note {
-  background: #f3ecdf;
+  background: var(--sand);
   border-radius: 10px;
-  padding: 17px 22px;
-  font-size: 22px;
+  padding: 18px 22px;
+  font-size: 23px;
+  line-height: 1.5;
   margin-top: 15px;
+}
+
+.answer {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 20px;
 }
 
 .diagram {
@@ -232,18 +278,8 @@ li {
 
 .diagram text {
   font-family: "Times New Roman", serif;
-  font-size: 19px;
+  font-size: 20px;
   fill: var(--ink);
-}
-
-.answer {
-  color: var(--green);
-  font-weight: bold;
-}
-
-.small {
-  color: var(--muted);
-  font-size: 19px;
 }
 
 footer {
@@ -262,7 +298,7 @@ footer {
   background: var(--paper);
   color: var(--ink);
   border-radius: 9px;
-  padding: 11px 20px;
+  padding: 11px 19px;
   font-size: 19px;
 }
 
@@ -295,9 +331,9 @@ footer {
 .menu {
   display: none;
   position: absolute;
-  bottom: 48px;
+  bottom: 50px;
   left: 0;
-  width: 240px;
+  width: 260px;
   max-height: 65vh;
   overflow-y: auto;
   background: var(--paper);
@@ -315,7 +351,7 @@ footer {
 .menu button {
   width: 100%;
   text-align: left;
-  padding: 11px;
+  padding: 12px;
   border: none;
   border-radius: 7px;
   background: transparent;
@@ -337,17 +373,20 @@ footer {
   }
 
   main {
-    padding: 18px 12px;
-    min-height: calc(100vh - 140px);
+    padding: 15px 10px;
   }
 
   .slide {
-    min-height: 570px;
-    padding: 27px 21px;
+    min-height: 590px;
+    padding: 25px 19px;
   }
 
   p, li {
     font-size: 21px;
+  }
+
+  h3 {
+    font-size: 24px;
   }
 
   .grid {
@@ -358,18 +397,27 @@ footer {
     font-size: 20px;
   }
 
+  .formula {
+    font-size: 25px;
+    padding: 14px;
+  }
+
+  .note {
+    font-size: 20px;
+  }
+
   footer {
-    gap: 6px;
-    padding: 10px 5px;
+    gap: 5px;
+    padding: 10px 4px;
   }
 
   .nav-btn {
-    padding: 10px 12px;
+    padding: 10px 9px;
     font-size: 16px;
   }
 
   #pageNumber {
-    min-width: 55px;
+    min-width: 48px;
     font-size: 15px;
   }
 }
@@ -389,7 +437,7 @@ footer {
 
 <main id="presentation">
 
-  <!-- 1. TRANG BÌA -->
+  <!-- SLIDE 1 -->
   <section class="slide active cover">
     <div class="cover-tag">CHUYÊN ĐỀ TOÁN HỌC · LỚP 10</div>
     <div class="eyebrow">Hình học véc tơ</div>
@@ -398,11 +446,12 @@ footer {
       Khám phá ngôn ngữ của hướng, độ dài và vị trí trong mặt phẳng.
     </p>
     <div class="note">
-      <strong>Nội dung:</strong> Khái niệm · Phép toán · Tọa độ · Ví dụ · Vận dụng
+      <strong>Nội dung:</strong>
+      Khái niệm · Phép toán · Tọa độ · Ví dụ · Vận dụng
     </div>
   </section>
 
-  <!-- 2. MỤC TIÊU -->
+  <!-- SLIDE 2 -->
   <section class="slide">
     <div class="eyebrow">01 · Khởi động</div>
     <h2>Mục tiêu bài học</h2>
@@ -417,16 +466,16 @@ footer {
       </div>
       <div class="card">
         <h3>03. Tính toán</h3>
-        <p>Thực hiện các phép cộng, trừ véc tơ và tính tọa độ.</p>
+        <p>Thực hiện phép cộng, trừ véc tơ và tính tọa độ.</p>
       </div>
       <div class="card">
         <h3>04. Vận dụng</h3>
-        <p>Giải quyết các bài toán tọa độ và tình huống thực tế.</p>
+        <p>Giải quyết bài toán tọa độ và tình huống thực tế.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. KHÁI NIỆM -->
+  <!-- SLIDE 3 -->
   <section class="slide">
     <div class="eyebrow">02 · Kiến thức cơ bản</div>
     <h2>Véc tơ là gì?</h2>
@@ -436,31 +485,32 @@ footer {
 
     <svg class="diagram" viewBox="0 0 650 220">
       <defs>
-        <marker id="arrow" markerWidth="10" markerHeight="10"
+        <marker id="arrow1" markerWidth="10" markerHeight="10"
           refX="8" refY="3" orient="auto">
           <path d="M0,0 L0,6 L9,3 z" fill="#647b68"/>
         </marker>
       </defs>
       <line x1="120" y1="120" x2="510" y2="120"
-        stroke="#647b68" stroke-width="5" marker-end="url(#arrow)"/>
-      <circle cx="120" cy="120" r="6" fill="#292d2b"/>
-      <circle cx="510" cy="120" r="6" fill="#292d2b"/>
+        stroke="#647b68" stroke-width="5" marker-end="url(#arrow1)"/>
+      <circle cx="120" cy="120" r="6" fill="#292e2a"/>
+      <circle cx="510" cy="120" r="6" fill="#292e2a"/>
       <text x="105" y="155">A</text>
       <text x="505" y="155">B</text>
-      <text x="260" y="90" fill="#647b68">AB</text>
       <text x="95" y="45">Điểm đầu</text>
       <text x="465" y="45">Điểm cuối</text>
     </svg>
 
-    <div class="formula">Véc tơ AB = <strong>AB⃗</strong></div>
+    <div class="formula">
+      \(\overrightarrow{AB}\)
+    </div>
     <ul>
       <li><strong>Điểm đầu:</strong> A.</li>
       <li><strong>Điểm cuối:</strong> B.</li>
-      <li><strong>Độ dài:</strong> là khoảng cách từ A đến B, kí hiệu |AB⃗|.</li>
+      <li><strong>Độ dài:</strong> khoảng cách từ A đến B, kí hiệu \(\left|\overrightarrow{AB}\right|\).</li>
     </ul>
   </section>
 
-  <!-- 4. ĐẶC ĐIỂM -->
+  <!-- SLIDE 4 -->
   <section class="slide">
     <div class="eyebrow">02 · Kiến thức cơ bản</div>
     <h2>Các véc tơ đặc biệt</h2>
@@ -483,207 +533,240 @@ footer {
       </div>
     </div>
     <div class="formula">
-      Nếu <strong>a⃗ = b⃗</strong> thì chúng cùng hướng và cùng độ dài.
+      \(\vec{a}=\vec{b}\)
     </div>
   </section>
 
-  <!-- 5. PHÉP CỘNG -->
+  <!-- SLIDE 5 -->
   <section class="slide">
     <div class="eyebrow">03 · Phép toán véc tơ</div>
     <h2>Phép cộng hai véc tơ</h2>
     <p>
       Quy tắc tam giác: Đặt điểm đầu của véc tơ thứ hai tại điểm cuối của véc tơ thứ nhất.
     </p>
+
     <svg class="diagram" viewBox="0 0 650 250">
       <defs>
-        <marker id="a1" markerWidth="9" markerHeight="9"
+        <marker id="arrow2" markerWidth="9" markerHeight="9"
           refX="8" refY="3" orient="auto">
           <path d="M0 0 L0 6 L9 3z" fill="#647b68"/>
         </marker>
-        <marker id="a2" markerWidth="9" markerHeight="9"
+        <marker id="arrow3" markerWidth="9" markerHeight="9"
           refX="8" refY="3" orient="auto">
           <path d="M0 0 L0 6 L9 3z" fill="#b28b55"/>
         </marker>
       </defs>
       <line x1="100" y1="190" x2="310" y2="190"
-        stroke="#647b68" stroke-width="4" marker-end="url(#a1)"/>
+        stroke="#647b68" stroke-width="4" marker-end="url(#arrow2)"/>
       <line x1="310" y1="190" x2="430" y2="55"
-        stroke="#b28b55" stroke-width="4" marker-end="url(#a2)"/>
+        stroke="#b28b55" stroke-width="4" marker-end="url(#arrow3)"/>
       <line x1="100" y1="190" x2="430" y2="55"
-        stroke="#292d2b" stroke-width="3" marker-end="url(#a1)"/>
+        stroke="#292e2a" stroke-width="3" marker-end="url(#arrow2)"/>
       <text x="80" y="215">A</text>
       <text x="300" y="215">B</text>
       <text x="440" y="55">C</text>
-      <text x="185" y="175">AB⃗</text>
-      <text x="365" y="135">BC⃗</text>
-      <text x="210" y="90">AC⃗</text>
     </svg>
+
     <div class="formula">
-      AB⃗ + BC⃗ = AC⃗
+      \(\overrightarrow{AB}+\overrightarrow{BC}
+      =\overrightarrow{AC}\)
     </div>
     <div class="note">
-      Ghi nhớ: Đi từ A đến B, sau đó từ B đến C, tương đương đi thẳng từ A đến C.
+      Đi từ A đến B, sau đó từ B đến C, tương đương đi thẳng từ A đến C.
     </div>
   </section>
 
-  <!-- 6. PHÉP TRỪ -->
+  <!-- SLIDE 6 -->
   <section class="slide">
     <div class="eyebrow">03 · Phép toán véc tơ</div>
     <h2>Phép trừ hai véc tơ</h2>
     <p>
-      Véc tơ đối của a⃗ là véc tơ có cùng độ dài nhưng ngược hướng với a⃗.
+      Véc tơ đối của \(\vec{a}\) là véc tơ có cùng độ dài nhưng ngược hướng với \(\vec{a}\).
     </p>
+
     <div class="formula">
-      a⃗ − b⃗ = a⃗ + (−b⃗)
+      \(\vec{a}-\vec{b}=\vec{a}+(-\vec{b})\)
     </div>
+
     <div class="grid">
       <div class="card">
         <h3>Véc tơ đối</h3>
-        <p>a⃗ + (−a⃗) = 0⃗</p>
+        <p>\(\vec{a}+(-\vec{a})=\vec{0}\)</p>
       </div>
       <div class="card">
         <h3>Véc tơ không</h3>
-        <p>Véc tơ có điểm đầu trùng điểm cuối.</p>
+        <p>Véc tơ có điểm đầu trùng với điểm cuối.</p>
       </div>
     </div>
+
     <div class="note">
       Lưu ý: Khi trừ một véc tơ, ta cộng với véc tơ đối của nó.
     </div>
   </section>
 
-  <!-- 7. VÍ DỤ -->
+  <!-- SLIDE 7 -->
   <section class="slide">
     <div class="eyebrow">04 · Ví dụ minh họa</div>
     <h2>Ví dụ 1: Nhận biết véc tơ</h2>
-    <p>Cho ba điểm A, B, C phân biệt. Hãy xác định điểm đầu và điểm cuối của véc tơ BC⃗.</p>
+    <p>
+      Cho ba điểm A, B, C phân biệt. Hãy xác định điểm đầu và điểm cuối của véc tơ \(\overrightarrow{BC}\).
+    </p>
+
     <div class="formula">
-      BC⃗
+      \(\overrightarrow{BC}\)
     </div>
+
     <ol>
       <li>Chữ cái đứng trước là B: điểm đầu.</li>
       <li>Chữ cái đứng sau là C: điểm cuối.</li>
     </ol>
+
     <div class="note answer">
-      Kết luận: Véc tơ BC⃗ có điểm đầu B và điểm cuối C.
+      Kết luận: Véc tơ \(\overrightarrow{BC}\) có điểm đầu B và điểm cuối C.
     </div>
   </section>
 
-  <!-- 8. TỌA ĐỘ -->
+  <!-- SLIDE 8 -->
   <section class="slide">
     <div class="eyebrow">05 · Tọa độ véc tơ</div>
     <h2>Tọa độ của một véc tơ</h2>
     <p>
-      Trong mặt phẳng tọa độ Oxy, véc tơ a⃗ được biểu diễn bởi một cặp số (x; y).
+      Trong mặt phẳng tọa độ Oxy, véc tơ \(\vec{a}\) được biểu diễn bởi một cặp số.
     </p>
+
     <div class="formula">
-      a⃗ = (a₁; a₂)
+      \(\vec{a}=(a_1;a_2)\)
     </div>
+
     <p>
-      Nếu A(x₁; y₁), B(x₂; y₂), ta có:
+      Nếu \(A(x_A;y_A)\), \(B(x_B;y_B)\), ta có:
     </p>
+
     <div class="formula">
-      AB⃗ = (x₂ − x₁; y₂ − y₁)
+      \(\overrightarrow{AB}=(x_B-x_A;y_B-y_A)\)
     </div>
+
     <div class="note">
       Mẹo nhớ: Tọa độ véc tơ bằng tọa độ điểm cuối trừ tọa độ điểm đầu, theo từng thành phần.
     </div>
   </section>
 
-  <!-- 9. TÍNH TỌA ĐỘ -->
+  <!-- SLIDE 9 -->
   <section class="slide">
     <div class="eyebrow">05 · Tọa độ véc tơ</div>
     <h2>Các phép tính tọa độ</h2>
-    <p>Cho a⃗ = (a₁; a₂), b⃗ = (b₁; b₂).</p>
+
+    <p>Cho \(\vec{a}=(a_1;a_2)\), \(\vec{b}=(b_1;b_2)\).</p>
+
     <div class="formula">
-      a⃗ + b⃗ = (a₁ + b₁; a₂ + b₂)
+      \(\vec{a}+\vec{b}=(a_1+b_1;a_2+b_2)\)
     </div>
+
     <div class="formula">
-      a⃗ − b⃗ = (a₁ − b₁; a₂ − b₂)
+      \(\vec{a}-\vec{b}=(a_1-b_1;a_2-b_2)\)
     </div>
+
     <div class="formula">
-      k.a⃗ = (k.a₁; k.a₂)
+      \(k\vec{a}=(ka_1;ka_2)\)
     </div>
+
     <div class="note">
       Các phép tính được thực hiện lần lượt trên hoành độ và tung độ.
     </div>
   </section>
 
-  <!-- 10. VÍ DỤ TỌA ĐỘ -->
+  <!-- SLIDE 10 -->
   <section class="slide">
     <div class="eyebrow">06 · Ví dụ có lời giải</div>
     <h2>Ví dụ 2: Tìm tọa độ véc tơ</h2>
+
     <p>
-      Cho A(2; −1), B(5; 3). Tìm tọa độ véc tơ AB⃗.
+      Cho \(A(2;-1)\), \(B(5;3)\). Tìm tọa độ véc tơ \(\overrightarrow{AB}\).
     </p>
+
     <div class="formula">
-      AB⃗ = (5 − 2; 3 − (−1))
+      \(\overrightarrow{AB}=(5-2;3-(-1))\)
     </div>
+
     <div class="formula">
-      AB⃗ = (3; 4)
+      \(\boxed{\overrightarrow{AB}=(3;4)}\)
     </div>
+
     <div class="note answer">
-      Đáp án: AB⃗ = (3; 4).
+      Đáp án: \(\overrightarrow{AB}=(3;4)\).
     </div>
+
     <p class="small">
-      Giải thích: Hoành độ là 5 − 2 = 3; tung độ là 3 − (−1) = 4.
+      Hoành độ: \(5-2=3\). Tung độ: \(3-(-1)=4\).
     </p>
   </section>
 
-  <!-- 11. LUYỆN TẬP 1 -->
+  <!-- SLIDE 11 -->
   <section class="slide">
     <div class="eyebrow">07 · Thực hành</div>
     <h2>Bài tập 1</h2>
+
     <p>
-      Cho M(−2; 1), N(4; 5). Tính tọa độ véc tơ MN⃗.
+      Cho \(M(-2;1)\), \(N(4;5)\). Tính tọa độ véc tơ \(\overrightarrow{MN}\).
     </p>
+
     <div class="card">
       <h3>Gợi ý</h3>
       <p>
-        MN⃗ = (xN − xM; yN − yM)
+        \(\overrightarrow{MN}=(x_N-x_M;y_N-y_M)\)
       </p>
     </div>
+
     <div class="formula">
-      MN⃗ = (4 − (−2); 5 − 1)
+      \(\overrightarrow{MN}=(4-(-2);5-1)\)
     </div>
+
     <div class="note">
       Hãy tự tính kết quả trước khi chuyển sang trang đáp án.
     </div>
   </section>
 
-  <!-- 12. LUYỆN TẬP 2 -->
+  <!-- SLIDE 12 -->
   <section class="slide">
     <div class="eyebrow">07 · Thực hành</div>
     <h2>Bài tập 2</h2>
+
     <p>
-      Cho a⃗ = (2; −3), b⃗ = (−1; 4).
+      Cho \(\vec{a}=(2;-3)\), \(\vec{b}=(-1;4)\).
     </p>
+
     <ol>
-      <li>Tính a⃗ + b⃗.</li>
-      <li>Tính a⃗ − b⃗.</li>
-      <li>Tính 2a⃗.</li>
+      <li>Tính \(\vec{a}+\vec{b}\).</li>
+      <li>Tính \(\vec{a}-\vec{b}\).</li>
+      <li>Tính \(2\vec{a}\).</li>
     </ol>
+
     <div class="note">
       Gợi ý: Thực hiện phép tính riêng ở hoành độ và tung độ.
     </div>
   </section>
 
-  <!-- 13. ỨNG DỤNG -->
+  <!-- SLIDE 13 -->
   <section class="slide">
     <div class="eyebrow">08 · Liên hệ thực tế</div>
     <h2>Véc tơ trong đời sống</h2>
+
     <div class="grid">
       <div class="card">
         <h3>Di chuyển</h3>
-        <p>Mô tả hướng và quãng đường dịch chuyển của một người.</p>
+        <p>Mô tả hướng và độ dịch chuyển của một người.</p>
       </div>
+
       <div class="card">
         <h3>Bản đồ</h3>
         <p>Xác định hướng đi và vị trí tương đối giữa hai địa điểm.</p>
       </div>
+
       <div class="card">
         <h3>Thể thao</h3>
         <p>Phân tích hướng chuyển động của bóng hoặc vận động viên.</p>
       </div>
+
       <div class="card">
         <h3>Vật lý</h3>
         <p>Biểu diễn các đại lượng có hướng như lực và vận tốc.</p>
@@ -691,14 +774,19 @@ footer {
     </div>
   </section>
 
-  <!-- 14. BÀI TOÁN THỰC TẾ -->
+  <!-- SLIDE 14 -->
   <section class="slide">
     <div class="eyebrow">08 · Vận dụng</div>
     <h2>Bài toán bản đồ</h2>
+
     <p>
-      Một bạn học sinh đang ở vị trí A(1; 2). Bạn di chuyển đến vị trí B(6; 5).
+      Một bạn học sinh đang ở vị trí \(A(1;2)\). Bạn di chuyển đến vị trí \(B(6;5)\).
     </p>
-    <p><strong>Câu hỏi:</strong> Véc tơ dịch chuyển AB⃗ có tọa độ là bao nhiêu?</p>
+
+    <p>
+      <strong>Câu hỏi:</strong> Véc tơ dịch chuyển \(\overrightarrow{AB}\) có tọa độ là bao nhiêu?
+    </p>
+
     <svg class="diagram" viewBox="0 0 600 210">
       <defs>
         <marker id="mapArrow" markerWidth="10" markerHeight="10"
@@ -706,105 +794,129 @@ footer {
           <path d="M0 0 L0 6 L9 3z" fill="#647b68"/>
         </marker>
       </defs>
+
       <line x1="80" y1="180" x2="510" y2="180"
         stroke="#aaa" stroke-width="2"/>
       <line x1="80" y1="180" x2="80" y2="20"
         stroke="#aaa" stroke-width="2"/>
+
       <line x1="180" y1="140" x2="430" y2="55"
-        stroke="#647b68" stroke-width="4" marker-end="url(#mapArrow)"/>
-      <circle cx="180" cy="140" r="6" fill="#292d2b"/>
-      <circle cx="430" cy="55" r="6" fill="#292d2b"/>
+        stroke="#647b68" stroke-width="4"
+        marker-end="url(#mapArrow)"/>
+
+      <circle cx="180" cy="140" r="6" fill="#292e2a"/>
+      <circle cx="430" cy="55" r="6" fill="#292e2a"/>
+
       <text x="160" y="165">A</text>
       <text x="440" y="55">B</text>
       <text x="520" y="185">x</text>
       <text x="65" y="18">y</text>
     </svg>
+
     <div class="note">
       Hãy áp dụng công thức tọa độ véc tơ để tìm kết quả.
     </div>
   </section>
 
-  <!-- 15. ĐÁP ÁN -->
+  <!-- SLIDE 15 -->
   <section class="slide">
     <div class="eyebrow">09 · Kiểm tra kết quả</div>
     <h2>Đáp án bài tập</h2>
+
     <div class="card">
       <h3>Bài tập 1</h3>
-      <p>MN⃗ = (4 + 2; 5 − 1)</p>
-      <p class="answer">MN⃗ = (6; 4)</p>
+      <p>
+        \(\overrightarrow{MN}=(4-(-2);5-1)\)
+      </p>
+      <p class="answer">
+        \(\overrightarrow{MN}=(6;4)\)
+      </p>
     </div>
+
     <div class="card" style="margin-top:15px">
       <h3>Bài tập 2</h3>
-      <p>a⃗ + b⃗ = (1; 1)</p>
-      <p>a⃗ − b⃗ = (3; −7)</p>
-      <p>2a⃗ = (4; −6)</p>
+      <p>\(\vec{a}+\vec{b}=(1;1)\)</p>
+      <p>\(\vec{a}-\vec{b}=(3;-7)\)</p>
+      <p>\(2\vec{a}=(4;-6)\)</p>
     </div>
   </section>
 
-  <!-- 16. ĐÁP ÁN VẬN DỤNG -->
+  <!-- SLIDE 16 -->
   <section class="slide">
     <div class="eyebrow">09 · Kiểm tra kết quả</div>
     <h2>Giải bài toán bản đồ</h2>
-    <p>Ta có A(1; 2), B(6; 5).</p>
+
+    <p>Ta có \(A(1;2)\), \(B(6;5)\).</p>
+
     <div class="formula">
-      AB⃗ = (6 − 1; 5 − 2)
+      \(\overrightarrow{AB}=(6-1;5-2)\)
     </div>
+
     <div class="formula">
-      AB⃗ = (5; 3)
+      \(\boxed{\overrightarrow{AB}=(5;3)}\)
     </div>
+
     <div class="note answer">
-      Kết luận: Véc tơ dịch chuyển có tọa độ (5; 3).
+      Kết luận: Véc tơ dịch chuyển có tọa độ \((5;3)\).
     </div>
   </section>
 
-  <!-- 17. TỔNG KẾT -->
+  <!-- SLIDE 17 -->
   <section class="slide">
     <div class="eyebrow">10 · Tổng kết</div>
     <h2>Những điều cần ghi nhớ</h2>
+
     <ol>
       <li>Véc tơ là đoạn thẳng có hướng.</li>
       <li>Hai véc tơ bằng nhau khi cùng hướng và cùng độ dài.</li>
       <li>Phép cộng, trừ véc tơ tuân theo các quy tắc hình học.</li>
-      <li>Tọa độ AB⃗ được tính bằng điểm cuối trừ điểm đầu.</li>
+      <li>Tọa độ véc tơ bằng tọa độ điểm cuối trừ tọa độ điểm đầu.</li>
       <li>Các phép tính tọa độ được thực hiện theo từng thành phần.</li>
     </ol>
+
     <div class="formula">
-      AB⃗ = (xB − xA; yB − yA)
+      \(\boxed{\overrightarrow{AB}=(x_B-x_A;y_B-y_A)}\)
     </div>
   </section>
 
-  <!-- 18. KẾT THÚC -->
+  <!-- SLIDE 18 -->
   <section class="slide cover">
     <div class="cover-tag">HOÀN THÀNH BÀI THUYẾT TRÌNH</div>
     <h1>CẢM ƠN<br>THẦY CÔ VÀ CÁC BẠN!</h1>
     <p class="subtitle">
       Hãy cùng luyện tập để hiểu rõ hơn về thế giới véc tơ.
     </p>
+    <div class="formula">
+      \(\vec{a}+\vec{b}\)
+    </div>
   </section>
 
 </main>
 
 <footer>
   <div class="menu-wrap">
-    <button class="nav-btn" id="menuButton" onclick="toggleMenu()">
+    <button class="nav-btn" onclick="toggleMenu()">
       ☰ Mục lục
     </button>
     <div class="menu" id="menu"></div>
   </div>
 
-  <button class="nav-btn" id="prevButton" onclick="changeSlide(-1)">
+  <button class="nav-btn" id="prevButton"
+    onclick="changeSlide(-1)">
     ← Trước
   </button>
 
   <span id="pageNumber">1 / 18</span>
 
-  <button class="nav-btn primary" id="nextButton" onclick="changeSlide(1)">
+  <button class="nav-btn primary" id="nextButton"
+    onclick="changeSlide(1)">
     Tiếp theo →
   </button>
 </footer>
 
 <script>
 const slides = Array.from(document.querySelectorAll(".slide"));
+
 const pageNumber = document.getElementById("pageNumber");
 const progressBar = document.getElementById("progressBar");
 const prevButton = document.getElementById("prevButton");
@@ -838,7 +950,9 @@ function showSlide(index) {
   if (index < 0 || index >= slides.length) return;
 
   slides[currentSlide].classList.remove("active");
+
   currentSlide = index;
+
   slides[currentSlide].classList.add("active");
 
   pageNumber.textContent =
@@ -853,9 +967,16 @@ function showSlide(index) {
   menu.querySelectorAll("button").forEach((button, i) => {
     button.style.background =
       i === currentSlide ? "var(--green-light)" : "transparent";
+
     button.style.fontWeight =
       i === currentSlide ? "bold" : "normal";
   });
+
+  // Cập nhật công thức nếu MathJax đã tải
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise([slides[currentSlide]])
+      .catch(error => console.log("MathJax:", error));
+  }
 }
 
 function changeSlide(direction) {
@@ -871,16 +992,22 @@ function goToSlide(index) {
   menu.classList.remove("show");
 }
 
-// Tạo các nút điều hướng trong mục lục
+// Tạo mục lục tự động
 titles.forEach((title, index) => {
   const button = document.createElement("button");
-  button.textContent = `${String(index + 1).padStart(2, "0")}. ${title}`;
-  button.addEventListener("click", () => goToSlide(index));
+
+  button.textContent =
+    `${String(index + 1).padStart(2, "0")}. ${title}`;
+
+  button.addEventListener("click", () => {
+    goToSlide(index);
+  });
+
   menu.appendChild(button);
 });
 
 // Điều khiển bằng bàn phím
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight" || event.key === " ") {
     event.preventDefault();
     changeSlide(1);
@@ -895,7 +1022,16 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Khởi tạo
+// Đóng mục lục khi nhấn ra ngoài
+document.addEventListener("click", event => {
+  const menuWrap = document.querySelector(".menu-wrap");
+
+  if (!menuWrap.contains(event.target)) {
+    menu.classList.remove("show");
+  }
+});
+
+// Khởi tạo trình chiếu
 showSlide(0);
 </script>
 
